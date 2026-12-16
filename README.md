@@ -39,7 +39,9 @@ VoRA는 이러한 배경에서 음성 인식과 AI 기반 자연어 명령 해�
 
 ## 실험 결과
 
-[▶ 로봇팔 물체 이동 시연 영상 보기 (무음)](https://github.com/jaehyeon03/VoRA/raw/refs/heads/main/assets/vora-demo.mp4)
+![로봇팔이 포도 인형을 바구니로 옮기는 시연](assets/vora-demo.gif)
+
+[원본 화질 시연 영상 보기 (무음)](assets/vora-demo.mp4)
 
 
 ![포도, 수박, 붕어빵의 첫 집기, 재시도와 전체 과정 성공률 그래프](assets/success-rates.png)
