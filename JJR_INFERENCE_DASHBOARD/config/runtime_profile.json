@@ -1,0 +1,91 @@
+{
+  "version": 3,
+  "generated_from": {
+    "dataset": "/path/to/datasets/so101_named_objects_to_bowl_gr00t_n15_v2_432",
+    "episodes": 432,
+    "frames": 126696,
+    "tasks": [
+      "Pick up the green grape and place it in the bowl.",
+      "Pick up the red and green watermelon and place it in the bowl.",
+      "Pick up the brown fish and place it in the bowl."
+    ],
+    "dataset_info_sha256": "28f41fdd9df9110c3d766cfde5789d1167d623c2a9d389c59fbc6508b7ce311d",
+    "checkpoint": "/path/to/VORA/gr00t_so101/runs/named_objects_432_b8_ga4_30k/checkpoint-30000",
+    "checkpoint_metadata_sha256": "7cab0610691ece8c354900cb93d1b774ad456967ef415641e2d6f2f010f0d1af",
+    "calibration": "/path/to/VORA/calibration/follower/my_follower.json",
+    "calibration_sha256": "69ca68e509ac9ca9f4a7761ce172eb360d449e33ba0fc8a2443475d9d9803b29"
+  },
+  "joint_order": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "start_state": {
+    "min": [
+      -11.20879077911377,
+      -88.65933990478516,
+      82.15384674072266,
+      68.65933990478516,
+      -10.417582511901855,
+      2.106649160385132
+    ],
+    "max": [
+      7.4285712242126465,
+      -83.56044006347656,
+      84.43955993652344,
+      74.9011001586914,
+      4.791208744049072,
+      10.533245086669922
+    ],
+    "mean": [
+      -1.3728123662769105,
+      -87.14733378092448,
+      83.34554320794565,
+      73.63084994422064,
+      -2.823768832237908,
+      2.7951502601305642
+    ],
+    "std": [
+      3.2519887405585317,
+      0.8830483582502672,
+      0.23988865488059158,
+      0.43028222485317213,
+      2.0493088966576267,
+      0.8911732937858076
+    ]
+  },
+  "episode_duration_seconds": {
+    "min": 7.366666793823242,
+    "median": 9.600000381469727,
+    "max": 13.566666603088379
+  },
+  "tracking": {
+    "action_state_abs_p95": [
+      14.241757869720459,
+      17.14285659790039,
+      19.60439682006836,
+      9.362640380859375,
+      9.846153259277344,
+      27.394902229309082
+    ],
+    "max_relative_target": [
+      15.0,
+      18.0,
+      20.0,
+      10.0,
+      10.0,
+      15.0
+    ],
+    "max_command_step": [
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      15.0
+    ]
+  }
+}

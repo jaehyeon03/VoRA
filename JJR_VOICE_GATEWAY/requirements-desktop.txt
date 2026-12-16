@@ -1,0 +1,2 @@
+# Additional QR dependency; uses Pillow already installed in the JJR environment.
+qrcode==8.2

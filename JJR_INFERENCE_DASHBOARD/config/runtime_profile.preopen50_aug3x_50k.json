@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "generated_from": {
+    "dataset": "/path/to/datasets/so101_toy_to_bowl_gr00t_n15_v2_preopen50_aug3x",
+    "episodes": 150,
+    "dataset_info_sha256": "8aaa8b0a52b24639c9537f10eaa26aeb85db19891e98da3f7de0c174b50c01ce",
+    "checkpoint": "/path/to/VORA/gr00t_so101/runs/preopen50_aug3x_b8_ga4_50k/checkpoint-50000",
+    "checkpoint_metadata_sha256": "3841b0bc19aa911bd1ace925885e3ef64adcdeb77b876d5d94de92976639eb33",
+    "calibration": "/path/to/VORA/calibration/follower/my_follower.json",
+    "calibration_sha256": "69ca68e509ac9ca9f4a7761ce172eb360d449e33ba0fc8a2443475d9d9803b29"
+  },
+  "joint_order": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+  "start_state": {
+    "min": [-17.186813354492188, -88.13186645507812, 82.24176025390625, 68.48351287841797, -7.4285712242126465, 2.040816307067871],
+    "max": [5.846153736114502, -84.87911987304688, 84.26373291015625, 74.54945373535156, -0.04395604506134987, 7.109940528869629],
+    "mean": [-0.6980219802260399, -86.61802200317383, 82.96263732910157, 73.68087890625, -2.929230778887868, 2.225148162841797],
+    "std": [3.532673065131537, 0.5035727424425958, 0.5044042096566564, 0.9992079014814165, 1.7717886478586788, 0.7019145387068766]
+  },
+  "episode_duration_seconds": {
+    "min": 7.666666507720947,
+    "median": 8.650000095367432,
+    "max": 11.166666984558105
+  }
+}

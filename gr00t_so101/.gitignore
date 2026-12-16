@@ -1,0 +1,6 @@
+runs/*
+!runs/.gitkeep
+eval/*
+!eval/.gitkeep
+__pycache__/
+*.pyc

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151515">
+  <title>JJR Voice · SO-101</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">JJ<span>R</span></span><div><strong>ROBOTICS LAB</strong><small>JJR · VOICE INTERFACE / SO–101</small></div></div>
+      <span id="connection" class="status">연결 확인 중</span>
+    </header>
+
+    <section id="loginView" class="panel login-panel" hidden>
+      <p class="eyebrow">ACCESS / 접속 인증</p>
+      <h1>로봇 음성 제어</h1>
+      <p>전시 운영자가 안내한 사이트 비밀번호를 입력하세요.</p>
+      <form id="loginForm">
+        <label for="accessCode">접속 암호</label>
+        <input id="accessCode" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">접속</button>
+      </form>
+      <p id="loginFeedback" class="feedback" role="alert"></p>
+    </section>
+
+    <div id="controlView" hidden>
+      <section class="panel voice-panel">
+        <p class="eyebrow">01 / VOICE INPUT</p>
+        <h1>무엇을<br><em>옮길까요?</em></h1>
+        <p class="voice-description">집을 물체를 말해 주세요.<br>한국어와 영어로 명령할 수 있습니다.</p>
+        <p id="availability" class="availability" role="status">로봇 상태를 확인하고 있습니다.</p>
+        <button id="micButton" class="mic-button" type="button" aria-label="녹음 시작"><span class="mic-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="17" y="5" width="14" height="25" rx="7" stroke="currentColor" stroke-width="2"/><path d="M10 23v2a14 14 0 0 0 28 0v-2M24 39v6m-8 0h16" stroke="currentColor" stroke-width="2"/></svg></span><span id="micLabel">눌러서 말하기</span><span class="mic-arrow" aria-hidden="true">↗</span></button>
+        <div class="recording-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="recordHint" class="hint">한 번 눌러 시작하고 다시 눌러 종료합니다. 최대 10초까지 녹음합니다.</p>
+        <div class="voice-examples"><span class="field-label">이렇게 말해 보세요</span><p class="intro">“붕어빵 그릇에 옮겨줘” · “Move the grape into the bowl” · “맨 왼쪽 물체를 그릇에 옮겨줘”</p></div>
+      </section>
+
+      <section class="panel result-panel" aria-live="polite">
+        <div class="section-title"><p class="eyebrow">02 / INTERPRETATION</p><span id="flowStatus">대기</span></div>
+        <p class="field-label">인식한 문장</p>
+        <p id="transcript" class="transcript">음성 명령을 기다리고 있습니다.</p>
+        <div class="target-result"><p class="field-label">선택한 물체</p>
+        <p id="selectedTarget" class="selected-target">—</p>
+        <p id="canonicalTask" class="canonical-task"></p></div>
+        <div class="stopwatch" aria-live="off">
+          <p class="eyebrow">RESPONSE TIME</p>
+          <p class="field-label">녹음 종료 → 추론 시작</p>
+          <p class="stopwatch-value"><output id="stopwatchSeconds">0.0</output><span>초</span></p>
+          <p id="stopwatchStatus" class="hint" role="status" aria-live="polite">녹음 종료 후 측정합니다.</p>
+        </div>
+        <p id="feedback" class="feedback"></p>
+      </section>
+
+      <section class="panel robot-panel">
+        <div class="section-title"><div><p class="eyebrow">03 / ROBOT</p><h2 id="robotStatus">상태 확인 중</h2></div><span class="duration">20초 실행</span></div>
+        <p class="hint">명령이 선택되면 모델·로봇 연결 후 바로 움직입니다.</p>
+        <div class="safety-actions"><button id="stopHome" class="warning" type="button">중지 후 원위치</button><button id="emergencyStop" class="danger" type="button"><span class="stop-symbol" aria-hidden="true">!</span> 비상 정지 <small aria-hidden="true">STOP</small></button></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

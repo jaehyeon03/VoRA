@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151515">
+  <title>JJR 추론 대시보드 · 접속</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/dashboard/login.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">JJ<span>R</span></span><div><strong>ROBOTICS LAB</strong><small>JJR · INFERENCE CONTROL</small></div></div>
+      <span class="status">접속 인증</span>
+    </header>
+    <section class="panel login-panel">
+      <p class="eyebrow">INFERENCE DASHBOARD / ACCESS</p>
+      <h1>추론 대시보드</h1>
+      <p>게이트웨이를 실행할 때 설정한 사이트 비밀번호를 입력하세요.</p>
+      <form id="dashboardLogin">
+        <label for="dashboardCode">사이트 비밀번호</label>
+        <input id="dashboardCode" type="password" autocomplete="current-password" required>
+        <button id="dashboardSubmit" class="primary" type="submit">대시보드 열기</button>
+      </form>
+      <p id="dashboardError" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

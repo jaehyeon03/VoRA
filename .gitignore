@@ -1,0 +1,28 @@
+# Credentials and generated files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Excluded voice gateway files
+/JJR_VOICE_GATEWAY/certs/
+/JJR_VOICE_GATEWAY/tests/
+/JJR_VOICE_GATEWAY/README.md
+
+# Local data and results
+/gr00t_so101/datasets/
+/gr00t_so101/runs/
+/gr00t_so101/eval/
+/gr00t_so101/src/Isaac-GR00T/
+/archive/
+/outputs/
+/calibration/
+/ARCHITECTURE.md
+/STT_GR00T_FRAMEWORK.md

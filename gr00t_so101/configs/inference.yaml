@@ -1,0 +1,10 @@
+checkpoint: /path/to/VORA/gr00t_so101/runs/baseline_b8_ga4_10k/checkpoint-10000
+results_dir: /path/to/VORA/gr00t_so101/eval
+task: Pick up the toy and place it in the bowl.
+data_config: so100_dualcam
+embodiment_tag: new_embodiment
+denoising_steps: 4
+policy_host: 127.0.0.1
+policy_port: 5555
+control_hz: 30
+action_horizon: 8

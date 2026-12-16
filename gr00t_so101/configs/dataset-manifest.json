@@ -1,0 +1,22 @@
+{
+  "dataset": "/path/to/datasets/so101_toy_to_bowl_gr00t_n15_v2_clean",
+  "total_episodes": 100,
+  "total_frames": 50140,
+  "fps": 30,
+  "splits": {
+    "train": "0:100"
+  },
+  "task": "Pick up the toy and place it in the bowl.",
+  "camera_contract": {
+    "video.front": "fixed Logitech C525 (legacy observation.images.overhead)",
+    "video.wrist": "arm-mounted HP Webcam 4310 (legacy observation.images.front)"
+  },
+  "sha256": {
+    "meta/info.json": "722894464d21ed3ad0d1500fdd52e463ef9e5fbd8b8c5c059d55591f9a2a0e7b",
+    "meta/stats.json": "95d03407d699006538d067da0fab89d744a2d28763bb54b9a914505e40853942",
+    "meta/tasks.jsonl": "330d3fdcd5a168fced98fc273391c7b317c89ca5d19e69bb9a8b39167112f1e9",
+    "meta/episodes.jsonl": "0513c31c1df783836fea17ec86244a31869154d15b66542ff3eb37483a2cc147",
+    "meta/modality.json": "700e89e8691c64bac8d9a0a5ef55294fee1c142c3948532ee660a81facd5a210",
+    "meta/source_episodes.jsonl": "4ad190235129eb497da069e74a7ae2f2f66bb106e42c6ab633e1ff98278d7daa"
+  }
+}

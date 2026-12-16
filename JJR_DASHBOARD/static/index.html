@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JJR Dataset Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- 상단 바는 데이터셋과 장비 상태를 요약한다. -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">J</span><strong>JJR Dataset Studio</strong><span class="tag">GR00T N1.5</span></div>
+    <div class="status"><span id="systemDot" class="dot"></span><span id="systemText">준비 중</span><time id="clock"></time></div>
+  </header>
+
+  <!-- 세 개 패널은 파일, 카메라, 수집 목표를 분리한다. -->
+  <main class="workspace">
+    <aside class="explorer panel">
+      <div class="panel-title"><span>EXPLORER</span><div class="icon-actions"><button id="newFile" title="새 파일">＋F</button><button id="newFolder" title="새 폴더">＋D</button><button id="refreshTree" title="새로고침">↻</button></div></div>
+      <div id="tree" class="tree" aria-label="파일 탐색기"></div>
+      <div class="root-note"><span>저장 위치</span><code>/path/to/datasets</code></div>
+    </aside>
+
+    <section class="capture panel">
+      <div class="capture-head">
+        <div><p class="eyebrow">LIVE CAPTURE</p><h1 id="datasetTitle">pick_to_bowl</h1></div>
+        <div id="recordBadge" class="badge idle"><span></span>대기</div>
+      </div>
+      <div class="camera-grid">
+        <figure><img id="frontCamera" src="http://127.0.0.1:8080/stream/logitech" alt="Logitech C525 실시간 화면"><figcaption><span>FRONT · FIXED</span>Logitech C525</figcaption></figure>
+        <figure><img id="wristCamera" src="http://127.0.0.1:8080/stream/hp" alt="HP Webcam 실시간 화면"><figcaption><span>WRIST · ARM</span>HP Webcam</figcaption></figure>
+      </div>
+      <div class="task-selector-grid">
+        <label>목표 물체<select id="targetObjectInput" aria-label="목표 물체"></select></label>
+        <label>현재 위치<select id="targetPositionInput" aria-label="목표 물체의 현재 위치"></select></label>
+        <label class="task-command">학습 명령<input id="taskInput" readonly value="Pick up the green grape and place it in the bowl."></label>
+      </div>
+      <div class="transport">
+        <button id="teleopBtn" class="control teleop"><span>텔레옵 ON</span></button>
+        <button id="startBtn" class="control primary"><kbd>NUM 1</kbd><span>녹화 시작</span></button>
+        <button id="stopBtn" class="control danger" disabled><kbd>NUM 2</kbd><span>녹화 중지</span></button>
+        <button id="saveBtn" class="control" disabled><kbd>NUM 3</kbd><span>분류 후 저장</span></button>
+        <button id="discardBtn" class="control subtle" disabled><span>폐기</span></button>
+      </div>
+      <div class="timeline"><span id="timer">00:00.0</span><div class="timeline-track"><i id="timelineFill"></i></div><span>30 FPS</span></div>
+      <div id="notice" class="notice">Num 1을 누르면 새 에피소드 녹화를 시작합니다.</div>
+    </section>
+
+    <aside class="goals panel">
+      <div class="panel-title"><span>DATA TARGETS</span><button id="settingsBtn">설정</button></div>
+      <div class="goal-summary"><span>전체 진행률</span><strong id="totalProgress">0 / 90</strong><div class="progress"><i id="totalBar"></i></div></div>
+      <div id="goalCards" class="goal-cards"></div>
+      <section class="object-balance"><div class="section-title"><span>물체 × 위치 균형</span><small>성공 데이터</small></div><div id="objectBalance"></div></section>
+      <section class="session-list"><div class="section-title"><span>최근 데이터</span><small>자동 갱신</small></div><div id="recentList" class="recent-list"><p class="empty">아직 저장된 데이터가 없습니다.</p></div></section>
+      <section class="shortcut-help"><div class="section-title"><span>단축키</span></div><p><kbd>NUM 1</kbd> 녹화 시작</p><p><kbd>NUM 2</kbd> 녹화 중지</p><p><kbd>NUM 3</kbd> 분류 후 저장</p></section>
+    </aside>
+  </main>
+
+  <!-- 저장 모달은 데이터 분류를 반드시 선택하게 한다. -->
+  <dialog id="saveDialog">
+    <form method="dialog" class="dialog-card"><p class="eyebrow">EPISODE COMPLETE</p><h2>어떤 데이터로 저장할까요?</h2><p>선택한 분류의 목표 횟수에 즉시 반영됩니다.</p><div class="classify-grid"><button value="success" class="classify success"><b>✓</b><strong>성공</strong><small>정상적으로 완료</small></button><button value="failure" class="classify failure"><b>×</b><strong>실패</strong><small>복구 없이 종료</small></button><button value="retry" class="classify retry"><b>↻</b><strong>재시도</strong><small>실패 후 다시 집어 성공</small></button></div><button value="cancel" class="dialog-cancel">취소</button></form>
+  </dialog>
+
+  <!-- 파일 편집 모달은 작은 텍스트 파일만 수정한다. -->
+  <dialog id="editorDialog"><form method="dialog" class="editor-card"><div class="editor-head"><strong id="editorPath"></strong><div><button id="renameEntry" type="button">이름 변경</button><button id="deleteEntry" type="button" class="danger-text">삭제</button><button value="cancel">닫기</button></div></div><textarea id="editorText" spellcheck="false"></textarea><button id="writeFile" type="button" class="editor-save">파일 저장</button></form></dialog>
+
+  <!-- 설정 모달은 데이터 이름과 세 가지 목표량을 관리한다. -->
+  <dialog id="settingsDialog"><form method="dialog" class="settings-card"><h2>데이터 수집 설정</h2><label>데이터셋 이름<input id="datasetNameInput"></label><label>팔로워 포트<input id="robotPortInput"></label><label>리더 포트<input id="teleopPortInput"></label><div class="goal-inputs"><label>성공 목표<input id="successGoal" type="number" min="0"></label><label>실패 목표<input id="failureGoal" type="number" min="0"></label><label>재시도 목표<input id="retryGoal" type="number" min="0"></label></div><div class="dialog-actions"><button value="cancel">취소</button><button id="applySettings" type="button" class="primary-action">적용</button></div></form></dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+<!-- 파일 구조, 촬영 화면, 데이터 목표를 한 화면에서 조작하도록 세 영역으로 분리했다. -->

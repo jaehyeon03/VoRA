@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#151515">
+  <title>JJR · SO-101 추론 관제</title>
+  <meta name="description" content="GR00T N1.5 3-object checkpoint 기반 SO-101 원클릭 실기 추론 관제 화면">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">JJ<span>R</span></span>
+      <div>
+        <strong>ROBOTICS LAB</strong>
+        <span>JJR · INFERENCE CONTROL</span>
+      </div>
+    </div>
+    <div class="system-strip" aria-label="시스템 상태">
+      <div class="status-item">
+        <span>MODEL</span>
+        <b id="modelStatus" class="status-pill">확인 중</b>
+      </div>
+      <div class="status-item">
+        <span>CAMERA</span>
+        <b id="cameraStatus" class="status-pill">확인 중</b>
+      </div>
+      <div class="status-item">
+        <span>ROBOT</span>
+        <b id="robotStatus" class="status-pill">대기</b>
+      </div>
+    </div>
+    <div class="checkpoint">
+      <span>ACTIVE CHECKPOINT</span>
+      <strong id="checkpointStep">30,000</strong>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="workspace-heading" aria-label="추론 작업대">
+      <div><p class="eyebrow">WORKSPACE / SO–101</p><h1>로봇 추론 제어<span aria-hidden="true">.</span></h1></div>
+      <p>전면·손목 시점과 관절 상태를 함께 확인합니다.</p>
+    </section>
+
+    <aside class="telemetry panel">
+      <div class="section-heading compact">
+        <span class="eyebrow">TELEMETRY</span>
+        <h2>관절 상태</h2>
+      </div>
+      <div class="telemetry-head">
+        <span>JOINT</span><span>현재</span><span>예측</span>
+      </div>
+      <div id="jointRows" class="joint-rows" aria-live="polite"></div>
+      <div class="legend">
+        <span><i class="legend-current"></i>현재 관절</span>
+        <span><i class="legend-predicted"></i>다음 예측</span>
+      </div>
+      <section class="event-log">
+        <div class="log-heading">
+          <h3>상태 로그</h3>
+          <span id="logPulse"></span>
+        </div>
+        <div id="logRows" class="log-rows"></div>
+      </section>
+    </aside>
+
+    <section class="vision-stage panel">
+      <div class="stage-header">
+        <div>
+          <span class="eyebrow">LIVE VISION</span>
+          <h2>실시간 평가 화면</h2>
+        </div>
+        <div class="live-indicator"><span></span> LIVE</div>
+      </div>
+      <div class="camera-grid">
+        <figure class="camera-card">
+          <figcaption>
+            <b>FRONT</b>
+            <span>Logitech C525 · fixed scene</span>
+          </figcaption>
+          <img src="/stream/front" alt="SO-101 전면 카메라 실시간 영상">
+        </figure>
+        <figure class="camera-card">
+          <figcaption>
+            <b>WRIST → video.wrist</b>
+            <span>HP Webcam 4310 · arm mounted</span>
+          </figcaption>
+          <img src="/stream/wrist" alt="SO-101 손목 카메라 실시간 영상">
+        </figure>
+      </div>
+      <div class="recording-bar">
+        <div class="recording-copy">
+          <span id="recordingDot" class="recording-dot"></span>
+          <div><b id="recordingState">수동 녹화 대기</b><small id="recordingTimer">00:00 · 0 frames</small></div>
+        </div>
+        <div class="recording-buttons">
+          <button id="startRecording" class="button button-record">● 녹화 시작</button>
+          <button id="stopRecording" class="button button-muted">■ 녹화 종료</button>
+        </div>
+      </div>
+      <div class="run-progress">
+        <div class="progress-copy">
+          <strong id="runState">평가 대기</strong>
+          <span id="runTimer">00.0 / 20초</span>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+      <div class="metric-grid">
+        <article><span>추론 속도</span><strong id="inferenceLatency">—</strong></article>
+        <article><span>Action chunks</span><strong id="chunkCount">0</strong></article>
+        <article><span>모터 명령</span><strong id="commandCount">0</strong></article>
+        <article><span>자동 복귀</span><strong id="homeState">미설정</strong></article>
+      </div>
+    </section>
+
+    <aside class="control-rail panel">
+      <section>
+        <div class="section-heading">
+          <span class="eyebrow">01 · MODEL</span>
+          <h2>모델 준비</h2>
+        </div>
+        <div class="checkpoint-card">
+          <span class="checkpoint-dot"></span>
+          <div>
+            <b id="checkpointRun">named_objects_432_b8_ga4_30k</b>
+            <small id="checkpointDetail">checkpoint-30000 · GR00T N1.5</small>
+          </div>
+        </div>
+        <div class="button-row">
+          <button id="startModel" class="button button-primary">모델 서버 시작</button>
+          <button id="stopModel" class="button button-muted">종료</button>
+        </div>
+        <p id="modelHint" class="hint">원클릭 추론을 누르면 모델 서버도 자동으로 준비합니다.</p>
+      </section>
+
+      <section class="setup-section">
+        <span class="eyebrow">02 · RUN CONFIG</span>
+        <label class="field">
+          <span>집을 물체</span>
+          <select id="targetObjectInput" aria-describedby="taskInstruction">
+            <option value="green_grape">Green grape</option>
+            <option value="red_green_watermelon">Red and green watermelon</option>
+            <option value="brown_fish">Brown fish</option>
+          </select>
+        </label>
+        <p id="taskInstruction" class="task-instruction">Pick up the green grape and place it in the bowl.</p>
+        <div class="field-grid">
+          <label class="field">
+            <span>실행 시간</span>
+            <div class="input-unit">
+              <input id="durationInput" type="number" min="3" max="180" value="20">
+              <em>초</em>
+            </div>
+          </label>
+          <label class="field">
+            <span>Action horizon</span>
+            <select id="horizonInput">
+              <option value="4">4</option>
+              <option value="8" selected>8</option>
+              <option value="12">12</option>
+              <option value="16">16</option>
+            </select>
+          </label>
+        </div>
+        <button id="startInference" class="button button-run">
+          <span class="run-icon" aria-hidden="true">▶</span>
+          원클릭 실제 추론 시작
+        </button>
+        <p class="hint">한 번 클릭하면 모델·로봇을 준비하고, 연결이 끝나는 즉시 실제 모터 추론을 시작합니다.</p>
+        <div class="safety-grid">
+          <button id="stopHome" class="button button-warning">중지 후 원위치</button>
+          <button id="emergencyStop" class="button button-danger">비상 정지</button>
+        </div>
+        <button id="returnHome" class="button button-outline">팔로워암 원위치 복귀</button>
+        <div class="safety-grid">
+          <button id="markSuccess" class="button button-primary">성공 기록</button>
+          <button id="markFailure" class="button button-danger">실패 기록</button>
+        </div>
+        <p class="safety-note"><b>모델·로봇 연결이 완료되면 별도 대기 없이 모터가 움직입니다.</b> 중지 후 원위치 복귀에는 최대 25초가 걸립니다. 복귀 중에는 실제 위험 상황이 아니라면 비상 정지를 누르지 마세요. 비상 정지는 복귀를 취소하고 토크를 해제합니다.</p>
+      </section>
+    </aside>
+
+    <section class="history panel">
+      <div class="history-heading">
+        <div>
+          <span class="eyebrow">EVIDENCE</span>
+          <h2>수동 녹화 영상</h2>
+        </div>
+        <button id="refreshVideos" class="button button-muted">새로고침</button>
+      </div>
+      <div id="videoList" class="video-list"></div>
+    </section>
+  </main>
+
+  <dialog id="videoDialog">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">RECORDED RUN</span>
+        <h2 id="videoTitle">실기 평가 영상</h2>
+      </div>
+      <button id="closeVideo" class="icon-button" aria-label="영상 닫기">×</button>
+    </div>
+    <video id="videoPlayer" controls playsinline></video>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

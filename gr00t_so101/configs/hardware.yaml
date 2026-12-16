@@ -1,0 +1,22 @@
+robot:
+  type: so101_follower
+  id: my_follower
+  port: /dev/serial/by-id/YOUR_ROBOT_DEVICE
+  calibration_dir: /path/to/VORA/calibration/follower
+  max_relative_target: 5.0
+teleop:
+  type: so101_leader
+  id: my_leader
+  port: /dev/serial/by-id/YOUR_ROBOT_DEVICE
+  calibration_dir: /path/to/VORA/calibration/leader
+cameras:
+  front:
+    purpose: fixed_scene
+    path: /dev/v4l/by-id/usb-046d_HD_Webcam_C525_58B48460-video-index0
+    width: 640
+    height: 480
+    fps: 30
+  wrist:
+    purpose: arm_mounted
+    path: /dev/v4l/by-id/usb-Hewlett_Packard_HP_Webcam_HD_4310-video-index0
+    width: 640
