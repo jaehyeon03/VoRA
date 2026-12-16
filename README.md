@@ -6,6 +6,14 @@
 
 VoRA는 음성 명령과 카메라 영상을 이해해 물체를 집어 옮기는 일상생활 보조 로봇팔 시스템입니다. 고령자와 신체적 제약이 있는 사람을 위한 생활 보조 기술의 가능성을 탐색합니다.
 
+## 작품 설정 목적 및 배경
+
+고령화와 신체적 제약이 있는 인구의 증가로 일상생활을 돕는 기술의 필요성이 커지고 있습니다. 국가데이터처의 2026년 고령자 통계에 따르면 65세 이상 인구는 전체 인구의 21.6%를 차지합니다. 또한 2023년 장애인 실태조사에서는 장애인의 35.3%가 일상생활 수행에 지원이 필요한 것으로 나타났습니다. [1, 2]
+
+2025년 사지마비 당사자를 대상으로 한 연구에서는 설문 참여자의 48%가 보조 로봇팔을 활용한 물체 조작을 원했고, 로봇팔 제어 방식에 관한 문항 응답자의 57.6%가 음성 명령을 선호했습니다. [3]
+
+VoRA는 이러한 배경에서 음성 인식과 AI 기반 자연어 명령 해석을 로봇팔 제어와 연결해, 사용자가 음성으로 물체 이동을 지시할 수 있는 시스템을 구현하는 것을 목표로 합니다. 사용자의 음성과 카메라 영상을 분석해 작업 대상과 위치를 파악하고 이를 실제 로봇 동작으로 연결합니다.
+
 ## 시스템 아키텍처
 
 ![VoRA 음성 명령, 시각 정보, 로봇 상태와 GR00T 정책을 연결한 시스템 아키텍처](assets/vora-architecture.png)
@@ -84,3 +92,9 @@ NVIDIA GR00T N1.5 기반 모델을 SO-101 로봇 조작 데이터로 파인튜�
 ## 참여자
 
 팀원 김재현, 김종혁, 류원하, 성수한
+
+## 참고문헌
+
+1. 국가데이터처. (2026). [2026 고령자 통계](https://mods.go.kr/board.es?act=view&bid=10820&list_no=447294&mid=a10301010000).
+2. 보건복지부. (2024). [2023년 장애인 실태조사 결과 발표](https://nrc.go.kr/education/board/boardView.do?bn=newsView&board_id=NRC_NOTICE_BOARD&fno=39&menu_cd=03_01&no=22598&pageIndex=1).
+3. Hutmacher, N., et al. (2025). Identification of needs for an assistive robotic arm in individuals with tetraplegia: a mixed-methods approach. *Journal of NeuroEngineering and Rehabilitation*, 22, 113. [DOI: 10.1186/s12984-025-01642-8](https://doi.org/10.1186/s12984-025-01642-8).
